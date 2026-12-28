@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 Connect Plus Final Revision — Unit 1 (Model 1) | El Husseiny English</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      padding: 20px 14px 60px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .header {
+      background: linear-gradient(120deg, #1d4ed8, #7c3aed, #0284c7);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 { margin: 0 0 4px; font-size: 1.42rem; }
+    .brand p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .student-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-bar label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 10px;
+    }
+
+    .word-bank {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .dialogue-box {
+      background: #faf5ff;
+      border-left: 5px solid var(--secondary);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 2.15;
+      font-size: 1.01rem;
+    }
+
+    select.inline-select {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2px solid #7c3aed;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0 4px;
+    }
+
+    .feedback { margin-top: 10px; font-size: 0.93rem; font-weight: 700; display: none; }
+    .correct-box { border-color: var(--success) !important; background: #f0fdf4 !important; }
+    .wrong-box { border-color: var(--danger) !important; background: #fef2f2 !important; }
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.bad { color: var(--danger); display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-reset { background: #e2e8f0; color: #0f172a; }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="mr-mohamed.png" alt="Mr. Mohamed Hussein" onerror="this.style.display='none'" />
+        <div>
+          <h1>Primary 6 — Connect Plus Final Revision (Unit 1 — Model 1)</h1>
+          <p>El Husseiny English — Mr. Mohamed Hussein</p>
+        </div>
+      </div>
+      <div class="badge">9 Texts (36 Items)<br />Auto-Grading</div>
+    </header>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Name / اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label for="studentClass">Group / Class</label>
+        <input id="studentClass" type="text" placeholder="Primary 6" />
+      </div>
+    </div>
+
+    <div id="textsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div id="resultTitle" style="font-size:1.25rem;font-weight:800;"></div>
+      <div class="score-big" id="scoreText"></div>
+      <div id="percentText" style="color:#475569;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script>
+    const texts = [
+      {
+        id: "t1",
+        title: "1. Read and complete the text with words from the box: (2m)",
+        bank: ["poem", "sculpture", "interesting", "wood", "competition"],
+        answers: ["competition", "interesting", "sculpture", "wood"],
+        lines: [
+          "<strong>Omar:</strong> Did you hear about the art (1) ", "__BL__", " in our school?",
+          "<strong>Hossam:</strong> Yes. That sounds (2) ", "__BL__", ".",
+          "<strong>Omar:</strong> What are you going to make for the competition?",
+          "<strong>Hossam:</strong> I want to make a (3) ", "__BL__", ".",
+          "<strong>Omar:</strong> What materials are you going to use?",
+          "<strong>Hossam:</strong> I am going to use (4) ", "__BL__", " or clay.",
+          "<strong>Omar:</strong> That sounds great."
+        ]
+      },
+      {
+        id: "t2",
+        title: "2. Read and complete the text with words from the box: (2m)",
+        bank: ["How often", "sure", "swimming", "Where", "cycling"],
+        answers: ["cycling", "Where", "How often", "sure"],
+        lines: [
+          "<strong>Adel:</strong> What is your favorite sport, Hany?",
+          "<strong>Hany:</strong> My favorite sport is (1) ", "__BL__", ".",
+          "<strong>Adel:</strong> Nice. I like cycling, too. (2) ", "__BL__", " do you go cycling?",
+          "<strong>Hany:</strong> In the club.",
+          "<strong>Adel:</strong> (3) ", "__BL__", " do you go cycling?",
+          "<strong>Hany:</strong> Three times a week?",
+          "<strong>Adel:</strong> Can I go with you?",
+          "<strong>Hany:</strong> Yes, (4) ", "__BL__", "."
+        ]
+      },
+      {
+        id: "t3",
+        title: "3. Read and complete the text with words from the box: (2m)",
+        bank: ["healthy", "skills", "idea", "tennis", "sport"],
+        answers: ["tennis", "sport", "idea", "skills"],
+        lines: [
+          "<strong>Mona:</strong> Hello, Dina. How are you?",
+          "<strong>Dina:</strong> Hi, Mona. I am fine thanks.",
+          "<strong>Mona:</strong> Where are you going?",
+          "<strong>Dina:</strong> I am going to the club to play (1) ", "__BL__", ".",
+          "<strong>Mona:</strong> Tennis is a great (2) ", "__BL__", ".",
+          "<strong>Dina:</strong> Yes, it makes me healthy and happy.",
+          "<strong>Mona:</strong> What about coming with me and joining our club?",
+          "<strong>Dina:</strong> Great (3) ", "__BL__", "!",
+          "<strong>Mona:</strong> You will learn new (4) ", "__BL__", " and meet new people."
+        ]
+      },
+      {
+        id: "t4",
+        title: "4. Read and complete the text with words from the box: (2m)",
+        bank: ["sculpture", "steel", "concerts", "created", "sculptor"],
+        answers: ["concerts", "sculpture", "created", "steel"],
+        lines: [
+          "Jean Sibelius was a famous musician from Finland, a country in northern Europe. Sibelius's work is still popular today and played at (1) ", "__BL__", " and in theaters all around the world. The Sibelius monument was a (2) ", "__BL__", ". It was (3) ", "__BL__", " by the female artist Eila Hiltunen, who was also from Finland. The sculpture has 600 (4) ", "__BL__", " pipes of different sizes in an irregular shape."
+        ]
+      },
+      {
+        id: "t5",
+        title: "5. Read and complete the text with words from the box: (2m)",
+        bank: ["website", "cinema", "photos", "exhibition", "taking"],
+        answers: ["taking", "exhibition", "photos", "website"],
+        lines: [
+          "Seleem is a creative photographer. He is good at (1) ", "__BL__", " photographs. On the weekend, his mom and dad took him to a photography (2) ", "__BL__", ". After the exhibition, they went into the city and Seleem took (3) ", "__BL__", " of things he saw. He shared his photos on the school (4) ", "__BL__", " and his friends liked them very much."
+        ]
+      },
+      {
+        id: "t6",
+        title: "6. Read and complete the text with words from the box: (2m)",
+        bank: ["kiln", "clay", "teacher", "decorated", "apron"],
+        answers: ["clay", "teacher", "apron", "kiln"],
+        lines: [
+          "My class worked on a pottery project last week. I started with a lump of (1) ", "__BL__", ". I chose to make a bowl. First, the (2) ", "__BL__", " showed us how to use a pottery wheel. I put on an (3) ", "__BL__", " over my clothes. I put my clay on the wheel. When my bowl was finished, the teacher put it in a (4) ", "__BL__", ". Finally, the bowl was ready. I used special paint to decorate it."
+        ]
+      },
+      {
+        id: "t7",
+        title: "7. Read and complete the text with words from the box: (2m)",
+        bank: ["father", "village", "died", "created", "mess"],
+        answers: ["village", "created", "died", "father"],
+        lines: [
+          "Mahmoud Mokhtar was a great Egyptian sculptor. He was born in a (1) ", "__BL__", " in the Nile Delta in 1891. He studied art in Egypt and France. He (2) ", "__BL__", " many wonderful sculptures. His most famous one is \"Nahdet Misr\". He (3) ", "__BL__", " in 1934 at the age of 43, but he is still known as the (4) ", "__BL__", " of modern Egyptian sculpture."
+        ]
+      },
+      {
+        id: "t8",
+        title: "8. Read and complete the text with words from the box: (2m)",
+        bank: ["interesting", "cameras", "sculptures", "tourists", "Egyptian"],
+        answers: ["cameras", "tourists", "Egyptian", "sculptures"],
+        lines: [
+          "I went to Cairo last week. I went by bus. I went with my friends. We took many things with us such as (1) ", "__BL__", ", mobiles and food. We met many (2) ", "__BL__", " there. We visited the (3) ", "__BL__", " Museum. We could see many items there. We saw the (4) ", "__BL__", " which the Ancient Egyptian craftsmen made. It was really an amazing visit. We were very happy."
+        ]
+      },
+      {
+        id: "t9",
+        title: "9. Read and complete the text with words from the box: (2m)",
+        bank: ["sculptures", "outdoor", "sculptor", "stainless", "math"],
+        answers: ["math", "sculptures", "stainless", "outdoor"],
+        lines: [
+          "Kapoor is a great artist. He understands (1) ", "__BL__", " well, and he also understands materials. This means he can make (2) ", "__BL__", " that will stay in place for a long time. For example, in Tall Tree and the Eye, Kapoor uses (3) ", "__BL__", " steel because it is a very strong material. It's very good for (4) ", "__BL__", " sculptures because it stays shiny, and bad weather doesn't damage it."
+        ]
+      }
+    ];
+
+    const container = document.getElementById("textsContainer");
+
+    texts.forEach((t) => {
+      const sec = document.createElement("section");
+      sec.className = "section";
+      sec.id = "sec_" + t.id;
+
+      const h2 = document.createElement("h2");
+      h2.className = "section-title";
+      h2.textContent = t.title;
+      sec.appendChild(h2);
+
+      const bank = document.createElement("div");
+      bank.className = "word-bank";
+      bank.textContent = t.bank.join("  -  ");
+      sec.appendChild(bank);
+
+      const box = document.createElement("div");
+      box.className = "dialogue-box";
+
+      // Each entry of t.lines is a fragment: either text or "__BL__" (a blank).
+      // Fragments are placed inline in the same line; a new line starts only at a new speaker
+      // (a fragment beginning with <strong>) or at the first fragment of a paragraph.
+      let blankIdx = 0;
+      let lineDiv = null;
+      t.lines.forEach((frag) => {
+        if (!lineDiv || frag.trim().startsWith("<strong>")) {
+          lineDiv = document.createElement("div");
+          box.appendChild(lineDiv);
+        }
+        if (frag === "__BL__") {
+          const sel = document.createElement("select");
+          sel.className = "inline-select";
+          sel.id = `${t.id}_${blankIdx}`;
+          const defOpt = document.createElement("option");
+          defOpt.value = "";
+          defOpt.textContent = "-- choose --";
+          sel.appendChild(defOpt);
+          t.bank.forEach((w) => {
+            const opt = document.createElement("option");
+            opt.value = w;
+            opt.textContent = w;
+            sel.appendChild(opt);
+          });
+          lineDiv.appendChild(sel);
+          blankIdx++;
+        } else {
+          const span = document.createElement("span");
+          span.innerHTML = frag;
+          lineDiv.appendChild(span);
+        }
+      });
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + t.id;
+      box.appendChild(fb);
+
+      sec.appendChild(box);
+      container.appendChild(sec);
+    });
+
+    function gradeQuiz() {
+      let score = 0;
+      let total = 0;
+
+      texts.forEach((t) => {
+        let secCorrect = 0;
+        t.answers.forEach((ans, idx) => {
+          total++;
+          const sel = document.getElementById(`${t.id}_${idx}`);
+          const ok = sel && sel.value === ans;
+          if (ok) { score++; secCorrect++; }
+          if (sel) sel.style.borderColor = ok ? "#16a34a" : "#dc2626";
+        });
+
+        const sec = document.getElementById("sec_" + t.id);
+        const fb = document.getElementById("fb_" + t.id);
+        sec.classList.remove("correct-box", "wrong-box");
+        fb.className = "feedback";
+
+        if (secCorrect === t.answers.length) {
+          sec.classList.add("correct-box");
+          fb.classList.add("ok");
+          fb.textContent = `Correct: ${secCorrect}/${t.answers.length}`;
+        } else {
+          sec.classList.add("wrong-box");
+          fb.classList.add("bad");
+          const model = t.answers.map((a, i) => `(${i + 1}) ${a}`).join(", ");
+          fb.textContent = `Score: ${secCorrect}/${t.answers.length} — Model answer: ${model}`;
+        }
+      });
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("resultTitle").textContent = `Result for ${name}`;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Score: ${pct}%`;
+      const card = document.getElementById("resultCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("select.inline-select").forEach((s) => {
+        s.value = "";
+        s.style.borderColor = "#7c3aed";
+      });
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("correct-box", "wrong-box"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.textContent = "";
+      });
+      document.getElementById("resultCard").style.display = "none";
+    }
+  </script>
+</body>
+</html>
